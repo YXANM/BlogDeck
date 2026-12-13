@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "note": "App 内置只读片段清单，随 APK 走、不进博客仓库。收哪些类型由 2026-12-12 扫描真源 14 篇 .md 的实际用法决定（见 docs/spikes/05 第 3u 节）；body 里的 {{caret}} 是插入后光标落点，写进文件前会被去掉。",
+  "categories": [
+    {
+      "id": "callout",
+      "title": "提示块",
+      "note": "真源命中 10 处：note 4 / tip 2 / warning 2 / important 1 / caution 1，另有自定义标题 2 处",
+      "items": [
+        {
+          "id": "callout-note",
+          "title": "note · 一般提示",
+          "hint": "值得扫一眼就该知道的信息",
+          "block": true,
+          "body": ":::note\n{{caret}}\n:::"
+        },
+        {
+          "id": "callout-tip",
+          "title": "tip · 小技巧",
+          "hint": "让操作更顺手的可选信息",
+          "block": true,
+          "body": ":::tip\n{{caret}}\n:::"
+        },
+        {
+          "id": "callout-important",
+          "title": "important · 关键信息",
+          "hint": "不照做就做不成的那种",
+          "block": true,
+          "body": ":::important\n{{caret}}\n:::"
+        },
+        {
+          "id": "callout-warning",
+          "title": "warning · 注意风险",
+          "hint": "有潜在风险，需要立刻留神",
+          "block": true,
+          "body": ":::warning\n{{caret}}\n:::"
+        },
+        {
+          "id": "callout-caution",
+          "title": "caution · 后果提醒",
+          "hint": "这一步可能带来的负面后果",
+          "block": true,
+          "body": ":::caution\n{{caret}}\n:::"
+        },
+        {
+          "id": "callout-custom",
+          "title": "note[自定义标题]",
+          "hint": "默认标题不够用时自己起一个",
+          "block": true,
+          "body": ":::note[{{caret}}]\n\n:::"
+        }
+      ]
+    },
+    {
+      "id": "inline",
+      "title": "行内标记",
+      "note": "插在当前光标处，不另起段落",
+      "items": [
+        {
+          "id": "inline-math",
+          "title": "行内公式 $...$",
+          "hint": "真源里写作 $\\omega = d\\phi / dt$ 这种",
+          "block": false,
+          "body": "${{caret}}$"
+        },
+        {
+          "id": "inline-spoiler",
+          "title": "隐藏内容 :spoiler[]",
+          "hint": "点一下才显示的剧透，里面可以夹粗体",
+          "block": false,
+          "body": ":spoiler[{{caret}}]"
+        },
+        {
+          "id": "inline-code",
+          "title": "行内代码",
+          "hint": "路径、命令、字段名",
+          "block": false,
+          "body": "`{{caret}}`"
+        },
+        {
+          "id": "inline-link",
+          "title": "外部链接",
+          "hint": "站外地址；站内文章用顶栏「链接」面板",
+          "block": false,
+          "body": "[{{caret}}](https://)"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "title": "代码与公式",
+      "note": "真源围栏 79 处，命中最多的是 js 14 / markdown 7 / diff 3 / yaml 2 / sh 2",
+      "items": [
+        {
+          "id": "code-js",
+          "title": "代码块 · js",
+          "hint": "脚本与日志里最常见的一种",
+          "block": true,
+          "body": "```js\n{{caret}}\n```"
+        },
+        {
+          "id": "code-markdown",
+          "title": "代码块 · markdown",
+          "hint": "演示写法时用，和站点渲染一致",
+          "block": true,
+          "body": "```markdown\n{{caret}}\n```"
+        },
+        {
+          "id": "code-yaml",
+          "title": "代码块 · yaml",
+          "hint": "frontmatter 示例",
+          "block": true,
+          "body": "```yaml\n{{caret}}\n```"
+        },
+        {
+          "id": "code-sh",
+          "title": "代码块 · sh",
+          "hint": "命令示例（bash / ps 同理，改语言名即可）",
+          "block": true,
+          "body": "```sh\n{{caret}}\n```"
+        },
+        {
+          "id": "code-diff",
+          "title": "代码块 · diff",
+          "hint": "改前改后对比，会按增删上色",
+          "block": true,
+          "body": "```diff\n{{caret}}\n```"
+        },
+        {
+          "id": "math-block",
+          "title": "块级公式 $$",
+          "hint": "独占一行的公式（真源 4 处）",
+          "block": true,
+          "body": "$$\n{{caret}}\n$$"
+        },
+        {
+          "id": "math-equation",
+          "title": "多行公式 equation",
+          "hint": "多行推导，用 \\begin{equation*} 包起来",
+          "block": true,
+          "body": "$$\n\\begin{equation*}\n{{caret}}\n\\end{equation*}\n$$"
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "title": "表格",
+      "note": "真源 29 行表格：两列 14 行、四列 12 行，其余是分隔行",
+      "items": [
+        {
+          "id": "table-2",
+          "title": "两列表格",
+          "hint": "项目 + 说明，最常用",
+          "block": true,
+          "body": "| 项目 | 说明 |\n| --- | --- |\n| {{caret}} |  |"
+        },
+        {
+          "id": "table-4",
+          "title": "四列表格",
+          "hint": "序号 / 名称 / 作用 / 备注",
+          "block": true,
+          "body": "| # | 名称 | 作用 | 备注 |\n| --- | --- | --- | --- |\n| 1 | {{caret}} |  |  |"
+        }
+      ]
+    },
+    {
+      "id": "embed",
+      "title": "嵌入播放器",
+      "note": "真源 5 处 iframe：B 站 2 / YouTube 2 / 网易云 1",
+      "items": [
+        {
+          "id": "embed-bilibili",
+          "title": "B 站视频",
+          "hint": "把 bvid（BV 号）填进去就能播",
+          "block": true,
+          "body": "<iframe width=\"100%\" height=\"468\" src=\"//player.bilibili.com/player.html?bvid={{caret}}&p=1&autoplay=0\" scrolling=\"no\" border=\"0\" frameborder=\"no\" framespacing=\"0\" allowfullscreen=\"true\"> </iframe>"
+        },
+        {
+          "id": "embed-youtube",
+          "title": "YouTube 视频",
+          "hint": "换 embed 后面的视频 id",
+          "block": true,
+          "body": "<iframe width=\"100%\" height=\"468\" src=\"https://www.youtube.com/embed/{{caret}}\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe>"
+        },
+        {
+          "id": "embed-netease",
+          "title": "网易云音乐",
+          "hint": "单曲外链播放器，id 是歌曲 id",
+          "block": true,
+          "body": "<iframe frameborder=\"no\" border=\"0\" marginwidth=\"0\" marginheight=\"0\" width=330 height=86 style=\"display:block;margin-left:0;margin-right:auto;\" src=\"//music.163.com/outchain/player?type=2&id={{caret}}&auto=0&height=66\"></iframe>"
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "文章结构",
+      "note": "真源里重复出现的骨架",
+      "items": [
+        {
+          "id": "moment-skeleton",
+          "title": "动态四分区骨架",
+          "hint": "番组 / 游戏 / 音乐 / 预告，和「动态 demo」一致",
+          "block": true,
+          "body": "# **番组观察记**\n\n- [ ] {{caret}}\n\n# **游戏进行时**\n\n- \n\n# **旋律手账**\n\n- \n\n# **次回预告·更新计划**\n\n- "
+        },
+        {
+          "id": "task-item",
+          "title": "任务清单",
+          "hint": "勾选框，动态与游戏清单里都在用",
+          "block": true,
+          "body": "- [ ] {{caret}}"
+        },
+        {
+          "id": "github-card",
+          "title": "GitHub 仓库卡片",
+          "hint": "构建时抓 GitHub API，填 owner/repo",
+          "block": true,
+          "body": "::github{repo=\"{{caret}}\"}"
+        },
+        {
+          "id": "quote",
+          "title": "引用块",
+          "hint": "摘一段话，或标一段来源",
+          "block": true,
+          "body": "> {{caret}}"
+        }
+      ]
+    }
+  ]
+}

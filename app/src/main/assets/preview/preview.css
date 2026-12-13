@@ -1,0 +1,190 @@
+/* BlogDeck 离线预览样式：尽量贴近站点（Fuwari，hue 250）的浅色主题。
+   不追求像素级一致，目标是「排版/层级/强调看起来像站点」，最终以真机预览为准。 */
+
+:root {
+  --hue: 250deg;
+  --page-bg: hsl(250 30% 96%);
+  --card-bg: #ffffff;
+  --primary: hsl(250 72% 58%);
+  --text: hsl(250 12% 24%);
+  --text-soft: hsl(250 8% 45%);
+  --line: hsl(250 18% 90%);
+  --code-bg: #0d1117;
+  --code-text: #e6edf3;
+  --radius: 12px;
+  --font: -apple-system, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-text-size-adjust: 100%;
+  word-break: break-word;
+}
+
+#doc {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  margin: 10px;
+  padding: 16px 16px 28px;
+  box-shadow: 0 1px 2px rgba(20, 20, 40, .06);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.35;
+  margin: 1.4em 0 .6em;
+  font-weight: 700;
+}
+h1 { font-size: 1.6em; }
+h2 {
+  font-size: 1.35em;
+  padding-bottom: .25em;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 1.15em; }
+h4 { font-size: 1.02em; }
+h1:first-child, h2:first-child { margin-top: .2em; }
+
+p { margin: .75em 0; }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+hr { border: none; border-top: 1px dashed var(--line); margin: 1.6em 0; }
+
+ul, ol { padding-left: 1.4em; margin: .6em 0; }
+li { margin: .25em 0; }
+li::marker { color: var(--primary); }
+
+blockquote {
+  margin: 1em 0;
+  padding: .1em 0 .1em 1em;
+  border-left: 3px solid var(--line);
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: .9em;
+  background: hsl(250 40% 96%);
+  border-radius: 6px;
+  padding: .15em .4em;
+  color: hsl(250 40% 40%);
+}
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 10px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  margin: 1em 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  border-radius: 0;
+}
+
+/* 代码里的着色（preview.js 里自带的小高亮器） */
+.tok-com { color: #8b949e; font-style: italic; }
+.tok-str { color: #a5d6ff; }
+.tok-num { color: #f2cc60; }
+.tok-kw  { color: #ff7b72; }
+.tok-fn  { color: #d2a8ff; }
+.tok-tag { color: #7ee787; }
+.tok-attr{ color: #79c0ff; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  font-size: .94em;
+  display: block;
+  overflow-x: auto;
+}
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: hsl(250 40% 97%); font-weight: 600; }
+
+img { max-width: 100%; border-radius: 8px; }
+
+/* :spoiler[文字] —— 站点里是模糊到鼠标悬停才清晰，手机上没有 hover，改成点一下揭开 */
+.spoiler {
+  background: hsl(250 15% 82%);
+  color: transparent;
+  border-radius: 4px;
+  padding: 0 .15em;
+  cursor: pointer;
+  transition: color .15s ease, background .15s ease;
+}
+.spoiler.revealed {
+  background: hsl(250 40% 94%);
+  color: inherit;
+}
+
+/* :::note / tip / important / warning / caution */
+.admonition {
+  margin: 1.1em 0;
+  padding: 10px 14px 12px;
+  border-radius: 10px;
+  border-left: 4px solid var(--primary);
+  background: hsl(250 45% 97%);
+}
+.admonition > :first-child { margin-top: 0; }
+.admonition > :last-child { margin-bottom: 0; }
+.admonition-title {
+  font-weight: 700;
+  font-size: .92em;
+  letter-spacing: .02em;
+  margin: 0 0 .35em;
+  color: var(--primary);
+  text-transform: none;
+}
+.admonition.tip { border-left-color: hsl(160 60% 42%); background: hsl(160 45% 96%); }
+.admonition.tip .admonition-title { color: hsl(160 55% 34%); }
+.admonition.important { border-left-color: hsl(265 60% 55%); background: hsl(265 45% 97%); }
+.admonition.important .admonition-title { color: hsl(265 55% 45%); }
+.admonition.warning { border-left-color: hsl(38 90% 50%); background: hsl(38 80% 96%); }
+.admonition.warning .admonition-title { color: hsl(32 80% 40%); }
+.admonition.caution { border-left-color: hsl(0 70% 55%); background: hsl(0 65% 97%); }
+.admonition.caution .admonition-title { color: hsl(0 60% 45%); }
+
+.math-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .2em 0;
+  text-align: center;
+}
+.katex { font-size: 1.05em; }
+
+.empty-hint {
+  color: var(--text-soft);
+  text-align: center;
+  padding: 40px 0;
+  font-size: .92em;
+}
+/* T3.2：离线预览加载不到仓库图片，用一行说明代替裂图 */
+.offline-image {
+  display: inline-block;
+  margin: 6px 0;
+  padding: 6px 10px;
+  border: 1px dashed hsl(250 30% 78%);
+  border-radius: 8px;
+  background: hsl(250 30% 97%);
+  color: hsl(250 12% 45%);
+  font-size: 12px;
+  line-height: 1.5;
+}
