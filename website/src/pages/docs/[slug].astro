@@ -1,0 +1,107 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import DocsSidebar from '../../components/DocsSidebar.astro';
+import { getAdjacentDocs } from '../../data/docs';
+import { href } from '../../lib/site-url';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { prev, next } = getAdjacentDocs(entry.id);
+
+const rawUpdated = entry.data.updated;
+const updatedLabel =
+  rawUpdated instanceof Date ? rawUpdated.toISOString().slice(0, 10) : rawUpdated;
+---
+
+<Layout variant="docs" title={entry.data.title} description={entry.data.description}>
+  <div class="mx-auto max-w-6xl lg:px-6">
+    <div class="lg:flex lg:gap-12">
+      <DocsSidebar active={entry.id} />
+
+      <div class="min-w-0 flex-1">
+        <article class="mx-auto max-w-[720px] px-5 pb-8 pt-8 sm:px-6 lg:px-0 lg:pt-14">
+          <nav class="flex items-center gap-2 text-xs text-zinc-500" aria-label="面包屑">
+            <a href={href('/docs')} class="transition-colors hover:text-brand">文档</a>
+            <span class="text-zinc-300" aria-hidden="true">/</span>
+            <span class="truncate text-zinc-500">{entry.data.title}</span>
+          </nav>
+
+          <h1 class="mt-4 text-3xl font-bold leading-tight tracking-tight text-zinc-900">
+            {entry.data.title}
+          </h1>
+
+          {updatedLabel && (
+            <p class="mt-3 text-xs text-zinc-400">最近更新：{updatedLabel}</p>
+          )}
+
+          <div class="prose-doc mt-9">
+            <Content />
+          </div>
+        </article>
+
+        <!-- 上一篇 / 下一篇 -->
+        <nav
+          class="mx-auto max-w-[720px] px-5 pb-16 sm:px-6 lg:px-0"
+          aria-label="文档翻页"
+        >
+          <div class="grid gap-3 border-t border-zinc-200 pt-8 sm:grid-cols-2">
+            {
+              prev ? (
+                <a
+                  href={href(`/docs/${prev.slug}`)}
+                  class="group rounded-xl border border-zinc-200 p-4 transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_36px_-28px_rgba(24,24,27,0.45)]"
+                >
+                  <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                    ← 上一篇
+                  </span>
+                  <span class="mt-1 block text-sm font-semibold leading-6 text-zinc-900 group-hover:text-brand">
+                    {prev.title}
+                  </span>
+                </a>
+              ) : (
+                <span class="hidden sm:block" />
+              )
+            }
+
+            {
+              next ? (
+                <a
+                  href={href(`/docs/${next.slug}`)}
+                  class="group rounded-xl border border-zinc-200 p-4 text-right transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_36px_-28px_rgba(24,24,27,0.45)]"
+                >
+                  <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                    下一篇 →
+                  </span>
+                  <span class="mt-1 block text-sm font-semibold leading-6 text-zinc-900 group-hover:text-brand">
+                    {next.title}
+                  </span>
+                </a>
+              ) : (
+                <a
+                  href={href('/docs')}
+                  class="group rounded-xl border border-zinc-200 p-4 text-right transition-all hover:-translate-y-0.5 hover:border-brand/40"
+                >
+                  <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                    全部文档
+                  </span>
+                  <span class="mt-1 block text-sm font-semibold leading-6 text-zinc-900 group-hover:text-brand">
+                    返回帮助文档首页 →
+                  </span>
+                </a>
+              )
+            }
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,44 @@
+---
+import { release, repo } from '../data/site';
+import { href } from '../lib/site-url';
+
+const year = 2026;
+---
+
+<footer class="mt-24 border-t border-zinc-200">
+  <div class="mx-auto max-w-6xl px-5 py-14 sm:px-6">
+    <div class="flex items-start gap-3">
+      <img
+        src={href('/icon/app-icon-256.png')}
+        alt="BlogDeck 应用图标"
+        width="28"
+        height="28"
+        class="mt-0.5 h-7 w-7 shrink-0 rounded-full ring-1 ring-zinc-900/5"
+      />
+      <p class="max-w-2xl text-sm leading-7 text-zinc-500">
+        以 {repo.licenseName} 协议开源，源码全部公开在 GitHub。所有配置、Token 及密钥均加密存储于用户本地，绝不上传至任何服务器。
+      </p>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-3 border-t border-zinc-100 pt-6 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} BlogDeck · {release.version} · Built with Astro.</p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a href={href('/docs')} class="transition-colors hover:text-zinc-900">帮助文档</a>
+        <a
+          href={repo.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-zinc-900">GitHub Repository</a
+        >
+        <a
+          href={repo.license}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-zinc-900">{repo.licenseName} License</a
+        >
+      </div>
+    </div>
+  </div>
+</footer>

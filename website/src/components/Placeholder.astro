@@ -1,0 +1,57 @@
+---
+/**
+ * 灰色截图占位 / 真机截图。
+ * 有 src 时渲染真实截图（外层容器负责尺寸、圆角与阴影）；
+ * 没有 src 时渲染灰色占位（bg-zinc-200 + aspect-ratio）。
+ */
+interface Props {
+  label: string;
+  /** CSS aspect-ratio，例如 "9 / 19"、"16 / 10" */
+  ratio?: string;
+  class?: string;
+  src?: string;
+  alt?: string;
+  /** 是否在占位框内显示文字标签（并排展示时可关掉，用外部说明代替） */
+  showLabel?: boolean;
+}
+
+const {
+  label,
+  ratio = '9 / 19',
+  class: className = '',
+  src,
+  alt,
+  showLabel = true,
+} = Astro.props;
+---
+
+{
+  src ? (
+    <div
+      class:list={['overflow-hidden rounded-[2rem] bg-zinc-100 ring-1 ring-zinc-900/5', className]}
+      style={`aspect-ratio:${ratio}`}
+    >
+      <img
+        src={src}
+        alt={alt ?? label}
+        loading="lazy"
+        decoding="async"
+        class="block h-full w-full object-cover"
+      />
+    </div>
+  ) : (
+    <div
+      class:list={[
+        'flex items-center justify-center overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-zinc-200 text-zinc-500',
+        className,
+      ]}
+      style={`aspect-ratio:${ratio}`}
+      role="img"
+      aria-label={`${label}（截图占位）`}
+    >
+      {showLabel && (
+        <span class="px-6 text-center text-xs font-medium leading-5 tracking-wide">{label}</span>
+      )}
+    </div>
+  )
+}

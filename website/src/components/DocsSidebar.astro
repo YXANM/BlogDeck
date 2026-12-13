@@ -1,0 +1,113 @@
+---
+import DocsNav from './DocsNav.astro';
+import { href } from '../lib/site-url';
+
+interface Props {
+  active?: string;
+}
+
+const { active } = Astro.props;
+---
+
+<!-- 移动端：抽屉入口条 -->
+<div class="sticky top-16 z-30 border-b border-zinc-200 bg-white/90 backdrop-blur lg:hidden">
+  <div class="mx-auto flex max-w-3xl items-center justify-between px-5 py-2.5">
+    <button
+      type="button"
+      id="docs-drawer-open"
+      class="inline-flex items-center gap-2 rounded-full border border-zinc-200 px-3 py-1.5 text-[13px] font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+      aria-controls="docs-drawer"
+      aria-expanded="false"
+    >
+      <svg
+        class="h-4 w-4"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M3 5.5h14M3 10h14M3 14.5h14" />
+      </svg>
+      目录
+    </button>
+    <a href={href('/docs')} class="text-xs font-medium text-zinc-500 transition-colors hover:text-brand">
+      文档首页
+    </a>
+  </div>
+</div>
+
+<!-- 桌面端：固定侧边栏 -->
+<aside
+  class="hidden w-[260px] shrink-0 border-r border-zinc-200 bg-[#FAFAFA] lg:block"
+>
+  <div class="thin-scroll sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto px-4 py-8">
+    <DocsNav active={active} />
+  </div>
+</aside>
+
+<!-- 移动端：抽屉 -->
+<div id="docs-drawer" class="fixed inset-0 z-50 hidden lg:hidden" aria-hidden="true">
+  <div id="docs-drawer-overlay" class="absolute inset-0 bg-zinc-900/40"></div>
+  <div
+    class="absolute inset-y-0 left-0 flex w-[290px] max-w-[86vw] flex-col border-r border-zinc-200 bg-[#FAFAFA] shadow-xl"
+  >
+    <div class="flex items-center justify-between border-b border-zinc-200 px-4 py-3.5">
+      <span class="text-sm font-semibold tracking-tight text-zinc-900">帮助文档</span>
+      <button
+        type="button"
+        id="docs-drawer-close"
+        class="rounded-full p-1.5 text-zinc-500 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900"
+        aria-label="关闭目录"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M5 5l10 10M15 5L5 15" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="thin-scroll flex-1 overflow-y-auto px-4 py-5">
+      <DocsNav active={active} />
+    </div>
+  </div>
+</div>
+
+<script>
+  const drawer = document.getElementById('docs-drawer');
+  const openBtn = document.getElementById('docs-drawer-open');
+  const closeBtn = document.getElementById('docs-drawer-close');
+  const overlay = document.getElementById('docs-drawer-overlay');
+
+  const openDrawer = () => {
+    if (!drawer) return;
+    drawer.classList.remove('hidden');
+    drawer.setAttribute('aria-hidden', 'false');
+    openBtn?.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('overflow-hidden');
+  };
+
+  const closeDrawer = () => {
+    if (!drawer) return;
+    drawer.classList.add('hidden');
+    drawer.setAttribute('aria-hidden', 'true');
+    openBtn?.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('overflow-hidden');
+  };
+
+  openBtn?.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+  overlay?.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeDrawer();
+  });
+</script>

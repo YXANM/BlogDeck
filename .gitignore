@@ -14,9 +14,8 @@ local.properties
 *.keystore
 keystore.properties
 
-# 仅本地保留：开发文档、站点源码、安装包与备份压缩包
+# 仅本地保留：开发文档、安装包与备份压缩包（website/ 需要入库，GitHub Pages 从源码构建）
 /docs/
-/website/
 *.apk
 *.zip
 *.log

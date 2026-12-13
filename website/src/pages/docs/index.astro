@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DocsSidebar from '../../components/DocsSidebar.astro';
+import { docsNav } from '../../data/docs';
+import { href } from '../../lib/site-url';
+---
+
+<Layout
+  variant="docs"
+  title="帮助文档"
+  description="BlogDeck v1.0.0 帮助文档：环境准备、Token 配置、文章编辑、加密发布、源码构建与疑难排查。"
+>
+  <div class="mx-auto max-w-6xl lg:px-6">
+    <div class="lg:flex lg:gap-12">
+      <DocsSidebar />
+
+      <div class="min-w-0 flex-1">
+        <div class="mx-auto max-w-[720px] px-5 pb-16 pt-10 sm:px-6 lg:px-0 lg:pt-16">
+          <nav class="text-xs text-zinc-500" aria-label="面包屑">
+            <a href={href('/docs')} class="transition-colors hover:text-brand">文档</a>
+          </nav>
+
+          <h1 class="mt-4 text-3xl font-bold tracking-tight text-zinc-900 sm:text-[34px]">
+            帮助文档
+          </h1>
+          <p class="mt-4 text-[15px] leading-8 text-zinc-600">
+            给第一次使用 BlogDeck 的人看的入门文档。按“用户上手路径”分成四组：先把环境跑通，再写文章，接着加密与推送，最后是排查。
+          </p>
+
+          <div
+            class="mt-8 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-[13.5px] leading-7 text-zinc-600"
+          >
+            <span class="font-semibold text-zinc-900">先读这一篇：</span>
+            BlogDeck 不是装完就能写的笔记软件。它要求手机上有 Termux、Node、pnpm，并且已经有一个能正常上线的 Astro 博客仓库。
+            如果这些还不具备，先看
+            <a href={href('/docs/termux-setup')} class="font-medium text-brand underline underline-offset-2">
+              Termux 安装与初始化
+            </a>
+            。
+          </div>
+
+          <p class="mt-6 text-[13px] leading-6 text-zinc-500">
+            想自己编译安装包，或改代码后自建：见
+            <a href={href('/docs/source-build')} class="font-medium text-brand underline underline-offset-2">
+              从源码构建
+            </a>
+            。源码与 Issue 都在
+            <a
+              href="https://github.com/YXANM/BlogDeck"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-brand underline underline-offset-2">GitHub</a
+            >。
+          </p>
+
+          <div class="mt-10 space-y-10">
+            {
+              docsNav.map((group) => (
+                <section>
+                  <div class="flex items-center gap-3">
+                    <h2 class="text-[13px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+                      {group.title}
+                    </h2>
+                    <span class="h-px flex-1 bg-zinc-200" />
+                    <span class="text-xs text-zinc-400">{group.items.length} 篇</span>
+                  </div>
+
+                  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                    {group.items.map((item) => (
+                      <a
+                        href={href(`/docs/${item.slug}`)}
+                        class="group flex h-full flex-col justify-between rounded-xl border border-zinc-200 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_36px_-28px_rgba(24,24,27,0.45)]"
+                      >
+                        <span class="text-[14.5px] font-semibold leading-6 text-zinc-900 group-hover:text-brand">
+                          {item.title}
+                        </span>
+                        <span class="mt-1.5 text-[13px] leading-6 text-zinc-500">{item.summary}</span>
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              ))
+            }
+          </div>
+
+          <div
+            class="mt-12 flex items-start gap-3 rounded-xl border border-dashed border-zinc-300 bg-white p-4"
+          >
+            <span class="mt-0.5 text-zinc-400" aria-hidden="true">
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </span>
+            <p class="text-[13px] leading-6 text-zinc-500">
+              <span class="font-medium text-zinc-700">全文搜索即将上线。</span>
+              当前请从左侧分组或上方卡片进入；文档内容也会随版本迭代。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

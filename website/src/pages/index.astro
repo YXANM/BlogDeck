@@ -1,0 +1,413 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { release, repo, shaShort } from '../data/site';
+import { href } from '../lib/site-url';
+
+const features = [
+  {
+    title: '原生 Termux 构建',
+    desc: '构建不打折扣地跑在手机本地：App 通过 RUN_COMMAND 调起 Termux 里的 Node / pnpm / Astro，产出和电脑一致的静态页。',
+    icon: '<polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" />',
+    span: true,
+  },
+  {
+    title: 'JGit 无缝推拉',
+    desc: '内置 JGit，提交、推送、拉取、切分支都在 App 里完成，不用记命令。',
+    icon: '<line x1="6" y1="3" x2="6" y2="15" /><circle cx="18" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M18 9a9 9 0 0 1-9 9" />',
+    span: false,
+  },
+  {
+    title: '离线 Markdown 预览',
+    desc: '不联网也能看排版结果；需要真实路由和图片时，再让 Termux 起一次 dev server。',
+    icon: '<polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />',
+    span: false,
+  },
+  {
+    title: '专属加密支持',
+    desc: '正文在 private-src 里以明文编辑，构建时生成密文到 posts，线上靠文章密码解锁。',
+    icon: '<rect x="3" y="11" width="18" height="11" rx="2.5" /><path d="M7 11V7.5a5 5 0 0 1 10 0V11" />',
+    span: false,
+  },
+  {
+    title: '可视化 frontmatter 面板',
+    desc: '标题、日期、标签、分类、草稿、置顶、加密都用面板改，写错字段会当场被拦下。',
+    icon: '<line x1="4" y1="8" x2="20" y2="8" /><line x1="4" y1="16" x2="20" y2="16" /><circle cx="9" cy="8" r="2.2" /><circle cx="15" cy="16" r="2.2" />',
+    span: false,
+  },
+];
+
+const steps = [
+  {
+    title: '安装 Termux 并运行初始化脚本',
+    desc: '装 Node LTS、Git 与固定版本的 pnpm，打开 allow-external-apps，再建好 BlogDeck 工作目录。',
+  },
+  {
+    title: '配置 GitHub PAT',
+    desc: '申请 fine-grained token，只给博客仓库的 Contents: Read and write，粘进设置 → 安全。',
+  },
+  {
+    title: '新建文章 → 构建 → 推送',
+    desc: '写正文、构建出静态页、提交并推送；Cloudflare Pages 会自动上线，面板里能看部署状态。',
+  },
+];
+---
+
+<Layout>
+  <!-- ============ Hero ============ -->
+  <section class="relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute -top-40 left-1/2 h-[440px] w-[860px] -translate-x-1/2 rounded-full bg-brand/[0.06] blur-3xl"
+    >
+    </div>
+
+    <div class="relative mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-6 sm:pt-20 lg:pb-28">
+      <div class="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr]">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span
+              class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11.5px] font-medium tracking-wide text-zinc-600"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+              {release.version} · Android + Termux 发布闭环
+            </span>
+            <a
+              href={repo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-full border border-brand/25 bg-brand-soft px-3 py-1 text-[11.5px] font-semibold tracking-wide text-brand-ink transition-colors hover:border-brand/50"
+            >
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.18 9.05 7.58 10.52.55.1.75-.24.75-.53v-2.06c-3.08.67-3.73-1.3-3.73-1.3-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.46-.28-5.05-1.23-5.05-5.47 0-1.21.43-2.2 1.14-2.98-.12-.28-.5-1.41.1-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.25-2.6 5.19-5.07 5.46.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.76.53a11.1 11.1 0 0 0 7.57-10.52C23.1 5.33 18.27.5 12 .5Z"
+                ></path>
+              </svg>
+              {repo.licenseName} 开源
+            </a>
+          </div>
+
+          <h1
+            class="mt-6 text-[34px] font-extrabold leading-[1.12] tracking-[-0.025em] text-zinc-900 sm:text-[46px] lg:text-[54px]"
+          >
+            随时随地，<br />在手机上闭环你的 Astro 博客
+          </h1>
+
+          <p class="mt-6 max-w-xl text-[15px] leading-8 text-zinc-600 sm:text-[17px]">
+            无需打开电脑，用手机完成文章编写、密文生成、原生构建与 Git 推送。
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <a
+              href={release.apk}
+              download={release.apkName}
+              class="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-brand/30 transition-all hover:-translate-y-0.5 hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              下载 {release.version} APK
+            </a>
+            <a
+              href={href('/docs')}
+              class="rounded-full border border-zinc-200 px-6 py-3 text-sm font-semibold text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50"
+            >
+              查看帮助文档
+            </a>
+          </div>
+
+          <p class="mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500">
+            <span>{release.apkSize}</span>
+            <span class="text-zinc-300">·</span>
+            <span>Release 签名 · Android 8.0+</span>
+            <span class="text-zinc-300">·</span>
+            <a
+              href={release.page}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-mono text-[11px] text-zinc-500 underline decoration-zinc-300 underline-offset-2 transition-colors hover:text-brand"
+              title={`SHA-256 ${release.sha256}`}
+            >
+              SHA-256 {shaShort}
+            </a>
+          </p>
+
+          <p class="mt-4 max-w-xl text-xs leading-6 text-zinc-500">
+            ⚠️ 需要动手能力：本应用依赖 Termux 环境，需配置 Node.js 及 GitHub PAT，推荐熟悉命令行的用户下载使用。
+          </p>
+        </div>
+
+        <div class="relative">
+          <div class="mx-auto w-[280px] max-w-full sm:w-[320px] lg:w-[336px]">
+            <Placeholder
+              label="构建控制台界面"
+              showLabel={false}
+              src={href('/shots/home.webp')}
+              alt="BlogDeck 工作面板：构建状态、Cloudflare 部署与最近编辑"
+              class="shadow-[0_28px_70px_-30px_rgba(24,24,27,0.4)]"
+            />
+            <p class="mt-4 text-center text-xs tracking-wide text-zinc-400">构建控制台界面</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 特性 Bento Grid ============ -->
+  <section id="features" class="scroll-mt-20 border-t border-zinc-100 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6">
+      <div class="max-w-2xl">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">功能</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+          写作、构建、推送，都在一个 App 里
+        </h2>
+        <p class="mt-4 text-[15px] leading-7 text-zinc-600">
+          它不是一个装完就能写的笔记软件，而是一个手机端的博客控制台。下面五件事，是它真正替电脑做的事。
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          features.map((feature) => (
+            <article
+              class:list={[
+                'group rounded-2xl bg-zinc-50 p-6 ring-1 ring-zinc-100 transition-all duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_40px_-24px_rgba(24,24,27,0.35)] hover:ring-zinc-200',
+                feature.span ? 'lg:col-span-2' : '',
+              ]}
+            >
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand ring-1 ring-zinc-200/80 transition-colors group-hover:bg-brand group-hover:text-white group-hover:ring-brand">
+                <svg
+                  class="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  set:html={feature.icon}
+                />
+              </span>
+              <h3 class="mt-4 text-base font-semibold tracking-tight text-zinc-900">
+                {feature.title}
+              </h3>
+              <p class="mt-2 max-w-md text-sm leading-7 text-zinc-600">{feature.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 真机演示 ============ -->
+  <section id="demo" class="scroll-mt-20 border-y border-zinc-100 bg-zinc-50/80 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 text-center sm:px-6">
+      <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">还原极致书写体验</h2>
+      <p class="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-zinc-600">
+        底部五个入口覆盖全文流程：面板看状态、文章管内容、＋ 新建、仓库管 Git、设置管环境。下面是三个最常用的界面。
+      </p>
+
+      <div class="mt-14 grid justify-items-center gap-10 sm:grid-cols-3 sm:gap-7 lg:gap-9">
+        <figure class="group w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[356px]">
+          <Placeholder
+            label="工作面板"
+            showLabel={false}
+            src={href('/shots/panel.webp')}
+            alt="工作面板：文章统计、构建状态与最近编辑"
+            class="shadow-lg shadow-zinc-900/5 transition-[transform,box-shadow] duration-500 ease-out will-change-transform group-hover:-translate-y-2 group-hover:scale-[1.05] group-hover:shadow-[0_36px_70px_-34px_rgba(24,24,27,0.5)]"
+          />
+        </figure>
+        <figure class="group w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[356px]">
+          <Placeholder
+            label="分块编辑器"
+            showLabel={false}
+            src={href('/shots/editor.webp')}
+            alt="分块编辑器：按空行分块，单块编辑"
+            class="shadow-lg shadow-zinc-900/5 transition-[transform,box-shadow] duration-500 ease-out will-change-transform group-hover:-translate-y-2 group-hover:scale-[1.05] group-hover:shadow-[0_36px_70px_-34px_rgba(24,24,27,0.5)]"
+          />
+        </figure>
+        <figure class="group w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[356px]">
+          <Placeholder
+            label="构建日志"
+            showLabel={false}
+            src={href('/shots/build.webp')}
+            alt="构建日志：safe 档构建成功，14 个页面、耗时 66 秒"
+            class="shadow-lg shadow-zinc-900/5 transition-[transform,box-shadow] duration-500 ease-out will-change-transform group-hover:-translate-y-2 group-hover:scale-[1.05] group-hover:shadow-[0_36px_70px_-34px_rgba(24,24,27,0.5)]"
+          />
+        </figure>
+      </div>
+
+      <p class="mt-10 text-sm text-zinc-500">左：工作面板 / 中：分块编辑器 / 右：构建日志</p>
+    </div>
+  </section>
+
+  <!-- ============ 极速上手 ============ -->
+  <section id="quickstart" class="scroll-mt-20 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">上手</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">极速上手</h2>
+          <p class="mt-4 text-[15px] leading-7 text-zinc-600">
+            三条命令、一个 Token、一次构建。第一次安装大约需要 15 分钟，之后写一篇文章到上线只要两三分钟。
+          </p>
+        </div>
+        <a
+          href={href('/docs')}
+          class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-zinc-200 px-5 py-2.5 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand/40 hover:text-brand sm:self-auto"
+        >
+          查看完整帮助文档 <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <ol class="mt-12 grid gap-4 md:grid-cols-3">
+        {
+          steps.map((step, index) => (
+            <li class="rounded-2xl border border-zinc-100 bg-white p-6 transition-shadow hover:shadow-[0_18px_40px_-28px_rgba(24,24,27,0.4)]">
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
+                {index + 1}
+              </span>
+              <h3 class="mt-4 text-[15px] font-semibold leading-6 tracking-tight text-zinc-900">
+                {step.title}
+              </h3>
+              <p class="mt-2 text-sm leading-7 text-zinc-600">{step.desc}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="mt-6 text-xs leading-6 text-zinc-500">
+        缺一项都容易卡在构建或推送。仓库、域名、Cloudflare Pages 这些前置条件不在本页范围内，文档里也只讲 BlogDeck 怎么用。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 开源 ============ -->
+  <section id="source" class="scroll-mt-20 border-t border-zinc-100 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">开源</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+            {repo.licenseName} 协议，源码完全公开
+          </h2>
+          <p class="mt-4 text-[15px] leading-7 text-zinc-600">
+            代码、构建脚本、加密脚本都在 <span class="font-medium text-zinc-900">{repo.owner}/{repo.name}</span>。你可以自己编译，也可以 fork 改成自己喜欢的形状，包括商用，保留版权与许可声明即可。
+          </p>
+
+          <ul class="mt-7 space-y-3 text-sm">
+            <li class="flex gap-2.5">
+              <span class="mt-1 text-brand" aria-hidden="true">✓</span>
+              <span class="text-zinc-600"
+                ><span class="font-medium text-zinc-900">可复现构建</span
+                >：Kotlin + Compose 工程，
+                <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[12px] text-zinc-800"
+                  >./gradlew assembleDebug</code
+                > 直接出包。</span
+              >
+            </li>
+            <li class="flex gap-2.5">
+              <span class="mt-1 text-brand" aria-hidden="true">✓</span>
+              <span class="text-zinc-600"
+                ><span class="font-medium text-zinc-900">不含隐私数据</span
+                >：仓库里没有个人配置、令牌、签名文件，也没有站点内容。</span
+              >
+            </li>
+            <li class="flex gap-2.5">
+              <span class="mt-1 text-brand" aria-hidden="true">✓</span>
+              <span class="text-zinc-600"
+                ><span class="font-medium text-zinc-900">Issue 与 PR 都开着</span
+                >：构建失败、机型兼容、文档错误，直接提。</span
+              >
+            </li>
+          </ul>
+
+          <div class="mt-8 flex flex-wrap gap-2.5">
+            <a
+              href={repo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-zinc-200 px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand/40 hover:text-brand"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.18 9.05 7.58 10.52.55.1.75-.24.75-.53v-2.06c-3.08.67-3.73-1.3-3.73-1.3-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.46-.28-5.05-1.23-5.05-5.47 0-1.21.43-2.2 1.14-2.98-.12-.28-.5-1.41.1-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.25-2.6 5.19-5.07 5.46.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.76.53a11.1 11.1 0 0 0 7.57-10.52C23.1 5.33 18.27.5 12 .5Z"
+                ></path>
+              </svg>
+              查看源码
+            </a>
+            <a
+              href={repo.issues}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-full border border-zinc-200 px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand/40 hover:text-brand"
+            >
+              Issues
+            </a>
+            <a
+              href={repo.pulls}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-full border border-zinc-200 px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand/40 hover:text-brand"
+            >
+              Pull requests
+            </a>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl bg-zinc-900 p-6 text-zinc-100 shadow-[0_28px_60px_-36px_rgba(24,24,27,0.6)]">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400">
+              从源码构建
+            </span>
+            <span class="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[10.5px] text-zinc-300">
+              Android 8.0+
+            </span>
+          </div>
+
+          <pre class="mt-4 overflow-x-auto font-mono text-[12.5px] leading-7 text-zinc-300"><code>git clone https://github.com/{repo.owner}/{repo.name}.git
+cd {repo.name}
+./gradlew assembleDebug
+
+<span class="text-zinc-500"># 产物</span>
+app/build/outputs/apk/</code></pre>
+
+          <div class="mt-4 border-t border-white/10 pt-4 text-[12px] leading-6 text-zinc-400">
+            compileSdk 37 · minSdk 26 · versionCode {release.versionCode}。发布包用你自己工程里的
+            <code class="rounded bg-white/10 px-1 py-0.5 font-mono text-[11px] text-zinc-200"
+              >keystore.properties</code
+            > 签名，该文件不入库。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 版本日志 ============ -->
+  <section id="changelog" class="scroll-mt-20 border-t border-zinc-100 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6">
+      <div class="max-w-2xl">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">日志</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">版本日志</h2>
+      </div>
+
+      <ol class="mt-10 border-l border-zinc-200 pl-7">
+        <li class="relative pb-2">
+          <span class="absolute -left-[31px] top-2 h-2.5 w-2.5 rounded-full bg-brand ring-4 ring-white"></span>
+          <div class="flex flex-wrap items-center gap-3">
+            <h3 class="text-base font-semibold tracking-tight text-zinc-900">{release.version}</h3>
+            <span class="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-medium text-zinc-500">
+              {release.date}
+            </span>
+            <span class="rounded-full bg-brand-soft px-2.5 py-0.5 text-[11px] font-medium text-brand-ink">
+              {repo.licenseName} 开源
+            </span>
+          </div>
+          <p class="mt-1 text-sm leading-7 text-zinc-600">
+            首个公开版本：分块编辑器、可视化 frontmatter、加密文章工作流、Termux 原生构建、JGit 推拉、自动备份与 Cloudflare 部署状态。同日在 GitHub 发布
+            <a
+              href={release.apk}
+              class="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+              >{release.apkName}</a
+            >（{release.apkSize}，Release 签名），并公开全部源码。
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</Layout>

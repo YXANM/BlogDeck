@@ -1,0 +1,21 @@
+{
+  "name": "blogdeck-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "BlogDeck 博客面板官网与帮助文档站（Astro + Tailwind CSS）",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}
