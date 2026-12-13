@@ -23,17 +23,35 @@ Astro + Tailwind CSS 静态站点，包含：
 
 导航栏的「下载 APK」、Hero 主按钮、页脚 GitHub / MIT License、开源板块的 Issues 与 Pull requests 都由这份数据生成，不要再在页面里手写地址。
 
+## 线上地址与部署
+
+站点已部署到仓库自带的 GitHub Pages：
+
+| 项 | 值 |
+| --- | --- |
+| 站点 | <https://yxanm.github.io/BlogDeck/> |
+| 文档 | <https://yxanm.github.io/BlogDeck/docs/> |
+| 工作流 | `.github/workflows/deploy-site.yml` |
+| 触发 | push 到 `main` 且改动 `website/**`（或手动 workflow_dispatch） |
+
+GitHub Pages 的项目站根路径由仓库名决定，所以 `astro.config.mjs` 里写死了 `site: 'https://yxanm.github.io'`、`base: '/BlogDeck'`。**页面里的站内链接不要手写 `/docs`**：
+
+- `.astro` / `.ts` 里用 `src/lib/site-url.ts` 的 `href('/docs')`，会自动加 base；
+- Markdown 正文里的 `[..](/docs/x)`、`![](/shots/x.webp)`、`<img src="/shots/x.webp">` 由 `astro.config.mjs` 里的 `remarkBasePaths` 统一补前缀，不用手改。
+
+首次部署需要在仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**（工作流里的 `enablement: true` 会尝试自动开启，失败时手动点一次即可）。换成自定义域名时改 `SITE` 与把 `BASE` 改回 `'/'`，再重新部署。
+
 ## 本地运行
 
 ```bash
 cd website
 npm install
-npm run dev      # http://localhost:4321
+npm run dev      # http://localhost:4321/BlogDeck/
 npm run build    # 输出到 dist/
-npm run preview  # 预览 dist
+npm run preview  # 预览 dist，同样挂在 /BlogDeck 下
 ```
 
-需要 Node 18+（本机验证用的 Node 22）。
+需要 Node 18+（本机验证用的 Node 22）。注意因为设了 `base`，本地预览也要带上 `/BlogDeck/` 路径。
 
 ## 目录结构
 
@@ -131,6 +149,6 @@ updated: 2026-12-13
 ## 待办（预留）
 
 - 文档全文搜索：目前侧边栏底部标注“即将上线”，接 pagefind 即可。
-- 正式域名：`astro.config.mjs` 的 `site` 仍是 `https://blogdeck.example.com` 占位，影响 `og:image` 的绝对地址；部署后改成真实域名。
+- 自定义域名：现在用的是 Pages 默认域名 `yxanm.github.io/BlogDeck`；绑域名时同步改 `astro.config.mjs` 的 `SITE`、`BASE='/'`。
 - 版本迭代：发新 Release 时改 `src/data/site.ts` 的 `release` 字段，并在 `index.astro` 的版本日志里加一条。
 - 演示区截图 `build.webp` 里 native / wasm 档位仍显示为可点样式，而文档口径是“手机只跑 safe”，后续换用 `100-safe-build-ok.png` 可对齐。
